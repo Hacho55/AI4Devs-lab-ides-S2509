@@ -13,8 +13,65 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// Original User model (keeping for compatibility)
 model User {
   id    Int     @id @default(autoincrement())
   email String  @unique
   name  String?
+}
+
+// ATS Candidate model - extends user functionality
+model Candidate {
+  id    Int     @id @default(autoincrement())
+  
+  // Basic Information (Mandatory fields)
+  name        String  @db.VarChar(100)
+  surname     String  @db.VarChar(100)
+  email       String  @unique @db.VarChar(255)
+  phone       String  @db.VarChar(20)
+  address     String  @db.Text
+  
+  // Education and Work Experience (JSON fields for flexibility)
+  education       Json? @default("[]")
+  workExperience  Json? @default("[]") @map("work_experience")
+  
+  // File Upload Information
+  resumeFilePath String? @db.VarChar(500) @map("resume_file_path")
+  resumeFileName String? @db.VarChar(255) @map("resume_file_name")
+  resumeFileSize Int?    @map("resume_file_size")
+  resumeFileType String? @db.VarChar(50) @map("resume_file_type")
+  
+  // Timestamps
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  
+  // Relations
+  files FileStorage[]
+  
+  @@map("candidates")
+}
+
+// File Storage model for managing uploaded files
+model FileStorage {
+  id          Int      @id @default(autoincrement())
+  candidateId Int      @map("candidate_id")
+  
+  // File Information
+  originalFilename String @db.VarChar(255) @map("original_filename")
+  storedFilename   String @unique @db.VarChar(255) @map("stored_filename")
+  filePath         String @db.VarChar(500) @map("file_path")
+  fileSize         Int    @map("file_size")
+  mimeType         String @db.VarChar(100) @map("mime_type")
+  
+  // File Validation
+  fileHash     String? @db.VarChar(64) @map("file_hash")
+  isValidated  Boolean @default(false) @map("is_validated")
+  
+  // Timestamps
+  uploadedAt DateTime @default(now()) @map("uploaded_at")
+  
+  // Relations
+  candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  
+  @@map("file_storage")
 }

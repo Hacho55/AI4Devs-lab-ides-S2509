@@ -1,46 +1,209 @@
-# Getting Started with Create React App
+# ATS Frontend - Setup Instructions
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 🚀 Quick Start
 
-## Available Scripts
+### 1. Install Dependencies
+```bash
+cd frontend
+npm install
+```
 
-In the project directory, you can run:
+### 2. Environment Configuration
+Create a `.env` file in the frontend directory with the following variables:
 
-### `npm start`
+```env
+# API Configuration
+REACT_APP_API_URL=http://localhost:3010/api
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+# Application Configuration
+REACT_APP_NAME=ATS
+REACT_APP_VERSION=1.0.0
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+# Development Configuration
+REACT_APP_DEBUG=true
+```
 
-### `npm test`
+### 3. Start Development Server
+```bash
+npm start
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The application will open at `http://localhost:3000`
 
-### `npm run build`
+## 🔐 Authentication
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**Demo Credentials:**
+- Email: `admin@ats.com`
+- Password: `admin123`
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 📱 Features
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Dashboard
+- **Candidate List**: View all candidates in a responsive grid
+- **Search & Filter**: Search by name, email, or phone
+- **Sorting**: Sort by name, email, or creation date
+- **Pagination**: Navigate through large candidate lists
+- **Statistics**: Overview of total candidates, resumes, and education entries
 
-### `npm run eject`
+### Candidate Management
+- **Add Candidate**: Create new candidates with comprehensive forms
+- **Edit Candidate**: Update existing candidate information
+- **Delete Candidate**: Remove candidates with confirmation
+- **Resume Upload**: Drag & drop or browse file upload (PDF/DOCX)
+- **Resume Download**: Download uploaded resume files
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### Form Features
+- **Validation**: Real-time form validation with error messages
+- **Dynamic Fields**: Add/remove education and work experience entries
+- **File Upload**: Secure file upload with type and size validation
+- **Auto-save**: Form data persistence during editing
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🎨 UI/UX Features
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Design System
+- **Tailwind CSS**: Modern, responsive design
+- **Light Theme**: Clean, professional appearance
+- **Inter Font**: Modern typography
+- **Custom Colors**: Primary blue and secondary gray palette
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+### Responsive Design
+- **Mobile First**: Optimized for all device sizes
+- **Grid Layout**: Responsive candidate cards
+- **Touch Friendly**: Mobile-optimized interactions
+- **Accessibility**: WCAG compliant components
 
-## Learn More
+### User Experience
+- **Loading States**: Visual feedback during operations
+- **Toast Notifications**: Success and error messages
+- **Confirmation Dialogs**: Safe delete operations
+- **Smooth Transitions**: Hover effects and animations
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🛠️ Technical Stack
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Core Technologies
+- **React 18**: Modern React with hooks
+- **TypeScript**: Type-safe development
+- **React Router**: Client-side routing
+- **Axios**: HTTP client for API calls
+
+### UI Libraries
+- **Tailwind CSS**: Utility-first CSS framework
+- **React Toastify**: Toast notifications
+- **React Icons**: SVG icon components
+
+### State Management
+- **Context API**: Authentication state
+- **Local State**: Component-level state management
+- **Local Storage**: Token and user data persistence
+
+## 📁 Project Structure
+
+```
+frontend/src/
+├── components/          # Reusable UI components
+│   ├── CandidateCard.tsx
+│   ├── SearchBar.tsx
+│   ├── LoadingSpinner.tsx
+│   ├── ProtectedRoute.tsx
+│   └── FileUpload.tsx
+├── pages/              # Page components
+│   ├── LoginPage.tsx
+│   ├── DashboardPage.tsx
+│   └── CandidateFormPage.tsx
+├── context/            # React Context providers
+│   └── AuthContext.tsx
+├── services/           # API services
+│   └── api.ts
+├── types/              # TypeScript interfaces
+│   └── index.ts
+├── hooks/              # Custom React hooks
+├── utils/              # Utility functions
+├── App.tsx             # Main application component
+└── index.tsx           # Application entry point
+```
+
+## 🔧 Development Commands
+
+```bash
+npm start          # Start development server
+npm run build      # Build for production
+npm test           # Run tests
+npm run eject      # Eject from Create React App
+```
+
+## 🌐 API Integration
+
+### Authentication
+- JWT token-based authentication
+- Automatic token refresh
+- Protected route handling
+- Logout functionality
+
+### Candidate Operations
+- CRUD operations for candidates
+- File upload/download
+- Search and pagination
+- Real-time validation
+
+### Error Handling
+- Global error boundary
+- API error handling
+- User-friendly error messages
+- Retry mechanisms
+
+## 📱 Responsive Breakpoints
+
+- **Mobile**: < 768px
+- **Tablet**: 768px - 1024px
+- **Desktop**: > 1024px
+
+## 🎯 Performance Optimizations
+
+- **Code Splitting**: Route-based code splitting
+- **Lazy Loading**: Component lazy loading
+- **Memoization**: React.memo for expensive components
+- **Debounced Search**: Optimized search input
+- **Image Optimization**: Optimized file handling
+
+## 🔒 Security Features
+
+- **Input Validation**: Client-side validation
+- **File Type Validation**: Secure file uploads
+- **XSS Protection**: Sanitized user inputs
+- **CSRF Protection**: Token-based requests
+- **Secure Storage**: Encrypted local storage
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+1. **API Connection Error**
+   - Check REACT_APP_API_URL in .env
+   - Ensure backend server is running
+   - Verify CORS configuration
+
+2. **Authentication Issues**
+   - Clear localStorage and login again
+   - Check JWT token expiration
+   - Verify admin credentials
+
+3. **File Upload Issues**
+   - Check file size (max 3MB)
+   - Verify file type (PDF/DOCX only)
+   - Ensure backend file handling is working
+
+4. **Build Issues**
+   - Clear node_modules and reinstall
+   - Check TypeScript errors
+   - Verify all dependencies are installed
+
+### Development Tips
+
+- Use React Developer Tools for debugging
+- Check browser console for errors
+- Use Network tab to monitor API calls
+- Clear browser cache if issues persist
+
+---
+
+*Last Updated: 2024-12-19*
